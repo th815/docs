@@ -1,94 +1,85 @@
 ---
-title: 'Development'
-description: 'Preview changes locally to update your docs'
+title: '开发'
+description: '本地预览更改以更新您的文档'
 ---
 
 <Info>
-  **Prerequisites**:
-  - Node.js version 19 or higher
-  - A docs repository with a `docs.json` file
+  **先决条件**:
+  - Node.js 版本 19 或更高
+  - 一个包含`docs.json`文件的文档仓库
 </Info>
 
-Follow these steps to install and run Mintlify on your operating system.
-
+按照以下步骤在您的操作系统上安装和运行Mintlify。
 <Steps>
-<Step title="Install the Mintlify CLI">
+<Step title="安装 Mintlify 命令行界面">
 
 ```bash
 npm i -g mint
 ```
 </Step>
 
-<Step title="Preview locally">
+<Step title="本地预览">
 
-Navigate to your docs directory where your `docs.json` file is located, and run the following command:
-
+导航到您的文档目录，其中包含您的 `docs.json` 文件，然后运行以下命令：
 ```bash
 mint dev
 ```
 
-A local preview of your documentation will be available at `http://localhost:3000`.
-
+您的文档本地预览将在 `http://localhost:3000` 可用。
 </Step>
 </Steps>
 
-## Custom ports
+## 自定义端口
 
-By default, Mintlify uses port 3000. You can customize the port Mintlify runs on by using the `--port` flag. For example, to run Mintlify on port 3333, use this command:
-
+默认情况下，Mintlify 使用端口 3000。您可以通过使用 `--port` 标志来自定义 Mintlify 运行的端口。例如，要在端口 3333 上运行 Mintlify，请使用此命令：
 ```bash
 mint dev --port 3333
 ```
 
-If you attempt to run Mintlify on a port that's already in use, it will use the next available port:
-
+如果您尝试在已使用的端口上运行Mintlify，它将使用下一个可用的端口：
 ```md
 Port 3000 is already in use. Trying 3001 instead.
 ```
 
-## Mintlify versions
+## Mintlify版本
 
-Please note that each CLI release is associated with a specific version of Mintlify. If your local preview does not align with the production version, please update the CLI:
-
+请注意，每个CLI版本都与Mintlify的一个特定版本相关联。如果您的本地预览与生产版本不一致，请更新CLI：
 ```bash
 npm mint update
 ```
 
-## Validating links
+## 验证链接
 
-The CLI can assist with validating links in your documentation. To identify any broken links, use the following command:
-
+CLI可以帮助您验证文档中的链接。要识别任何断链，请使用以下命令：
 ```bash
 mint broken-links
 ```
 
-## Deployment
+## 部署
 
-If the deployment is successful, you should see the following:
-
+如果部署成功，你应该看到以下内容：
 <Frame>
   <img src="/images/checks-passed.png" alt="Screenshot of a deployment confirmation message that says All checks have passed." style={{ borderRadius: '0.5rem' }} />
 </Frame>
 
-## Code formatting
+## 代码格式化
 
-We suggest using extensions on your IDE to recognize and format MDX. If you're a VSCode user, consider the [MDX VSCode extension](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx) for syntax highlighting, and [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) for code formatting.
-
-## Troubleshooting
+我们建议在您的IDE上使用扩展来识别和格式化MDX。如果您是VSCode用户，请考虑使用[MDX VSCode扩展](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx)进行语法高亮，以及[Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)进行代码格式化。
+## 故障排除
 
 <AccordionGroup>
-  <Accordion title='Error: Could not load the "sharp" module using the darwin-arm64 runtime'>
+  <Accordion title='错误：无法使用 darwin-arm64 运行时加载 "sharp" 模块'>
 
-    This may be due to an outdated version of node. Try the following:
-    1. Remove the currently-installed version of the CLI: `npm remove -g mint`
-    2. Upgrade to Node v19 or higher.
-    3. Reinstall the CLI: `npm i -g mint`
+    这可能是由于node版本过时所致。请尝试以下操作：
+    1. 移除当前已安装的 CLI 版本：`npm remove -g mint`
+    2. 升级到 Node v19 或更高版本。
+    3. 重新安装 CLI：`npm i -g mint`
   </Accordion>
 
-  <Accordion title="Issue: Encountering an unknown error">
+  <Accordion title="问题：遇到未知错误">
   
-    Solution: Go to the root of your device and delete the `~/.mintlify` folder. Then run `mint dev` again.
+    解决方案：前往您的设备根目录，删除`~/.mintlify`文件夹。然后再次运行`mint dev`。
   </Accordion>
 </AccordionGroup>
 
-Curious about what changed in the latest CLI version? Check out the [CLI changelog](https://www.npmjs.com/package/mintlify?activeTab=versions).
+好奇最新的CLI版本有什么变化吗？查看[CLI变更日志](https://www.npmjs.com/package/mintlify?activeTab=版本）。
